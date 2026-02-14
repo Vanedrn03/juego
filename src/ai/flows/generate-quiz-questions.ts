@@ -33,6 +33,7 @@ export async function generateQuizQuestions(input: GenerateQuizQuestionsInput): 
 
 const generateQuizQuestionsPrompt = ai.definePrompt({
   name: 'generateQuizQuestionsPrompt',
+  model: 'googleai/gemini-2.5-flash',
   input: { schema: GenerateQuizQuestionsInputSchema },
   output: { schema: GenerateQuizQuestionsOutputSchema },
   prompt: `You are an AI assistant specialized in creating engaging quiz questions for couples.
@@ -93,8 +94,7 @@ const generateQuizQuestionsFlow = ai.defineFlow(
     outputSchema: GenerateQuizQuestionsOutputSchema,
   },
   async (input) => {
-    const response = await generateQuizQuestionsPrompt(input);
-    const output = response.output;
+    const { output } = await generateQuizQuestionsPrompt(input);
     if (!output) {
       throw new Error('Failed to generate quiz questions.');
     }

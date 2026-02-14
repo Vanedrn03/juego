@@ -22,6 +22,7 @@ export async function generateQuizIntroduction(input: GenerateQuizIntroductionIn
 
 const prompt = ai.definePrompt({
   name: 'generateQuizIntroductionPrompt',
+  model: 'googleai/gemini-2.5-flash',
   input: {schema: GenerateQuizIntroductionInputSchema},
   output: {schema: GenerateQuizIntroductionOutputSchema},
   prompt: `You are an AI assistant tasked with crafting a captivating and personalized introduction message for a quiz designed for a loving couple, both of whom are IT engineers.
