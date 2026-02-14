@@ -5,14 +5,14 @@ import placeholderData from '@/lib/placeholder-images.json';
 import { Heart, PartyPopper, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export default function TasteReward({ partnerName }: { partnerName: string }) {
+export default function TasteReward() {
   const placeholder = placeholderData.placeholderImages.find(p => p.id === 'romantic-dinner');
 
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
         title: '¡Tenemos una cita!',
-        text: `¡${partnerName} completó el quiz y ganó una cena romántica!`,
+        text: `¡Has ganado una cena romántica!`,
         url: window.location.href,
       }).catch(console.error);
     }
@@ -54,7 +54,7 @@ export default function TasteReward({ partnerName }: { partnerName: string }) {
             <h3 className="font-headline text-4xl text-primary">Una Cena Inolvidable</h3>
             <p className="text-lg text-foreground my-4">
                 Estoy invitándote a cenar al lugar que tú elijas, el día que tú quieras.
-                Es mi manera de decirte cuánto te amo y lo mucho que disfruto nuestro tiempo juntos, {partnerName}.
+                Es mi manera de decirte cuánto te amo y lo mucho que disfruto nuestro tiempo juntos.
             </p>
             <p className="text-base font-bold text-muted-foreground">
                 Prepárate para una noche llena de sabor, risas y mucho amor.

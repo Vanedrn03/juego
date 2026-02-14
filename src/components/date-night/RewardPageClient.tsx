@@ -8,7 +8,7 @@ import TasteReward from './rewards/TasteReward';
 import TouchReward from './rewards/TouchReward';
 import RewardWrapper from './RewardWrapper';
 
-const rewardComponents: Record<Sense, React.ComponentType<{ partnerName: string }>> = {
+const rewardComponents: Record<Sense, React.ComponentType<{}>> = {
   Sight: SightReward,
   Hearing: HearingReward,
   Touch: TouchReward,
@@ -18,13 +18,11 @@ const rewardComponents: Record<Sense, React.ComponentType<{ partnerName: string 
 
 type RewardPageClientProps = {
   sense: Sense;
-  partnerName: string;
   questionIndex: number;
 };
 
 export default function RewardPageClient({
   sense,
-  partnerName,
   questionIndex,
 }: RewardPageClientProps) {
   const RewardComponent = rewardComponents[sense];
@@ -33,7 +31,7 @@ export default function RewardPageClient({
   const nextQuestionIndex = questionIndex + 1;
   const nextHref = isLastReward
     ? '#' // No next button on the last reward
-    : `/quiz?partnerName=${partnerName}&q=${nextQuestionIndex}`;
+    : `/quiz?q=${nextQuestionIndex}`;
 
   return (
     <RewardWrapper
@@ -41,7 +39,7 @@ export default function RewardPageClient({
       isLastReward={isLastReward}
       nextHref={nextHref}
     >
-      <RewardComponent partnerName={partnerName} />
+      <RewardComponent />
     </RewardWrapper>
   );
 }

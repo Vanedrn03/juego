@@ -8,16 +8,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { Progress } from '@/components/ui/progress';
 import type { GenerateQuizQuestionsOutput } from '@/ai/flows/generate-quiz-questions';
 import { SENSES_ORDER, SENSE_DETAILS } from '@/lib/quiz-data';
-import { ArrowRight, Heart } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 type QuizPageClientProps = {
-  partnerName: string;
   questionIndex: number;
   question: GenerateQuizQuestionsOutput['questions'][0];
 };
 
 export default function QuizPageClient({
-  partnerName,
   questionIndex,
   question,
 }: QuizPageClientProps) {
@@ -28,7 +26,7 @@ export default function QuizPageClient({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    router.push(`/reward/${question.sense.toLowerCase()}?partnerName=${partnerName}&q=${questionIndex}`);
+    router.push(`/reward/${question.sense.toLowerCase()}?q=${questionIndex}`);
   };
 
   return (
@@ -55,7 +53,7 @@ export default function QuizPageClient({
             {question.questionText}
           </CardTitle>
           <CardDescription className="mt-4 text-base">
-            Piensa bien tu respuesta, {partnerName} está esperando...
+            Piensa bien tu respuesta, tu amor está esperando...
           </CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>

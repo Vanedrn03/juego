@@ -7,12 +7,11 @@ import { SENSES_ORDER } from '@/lib/quiz-data';
 export default async function QuizPage({
   searchParams,
 }: {
-  searchParams: { partnerName?: string; q?: string };
+  searchParams: { q?: string };
 }) {
-  const partnerName = searchParams.partnerName || 'mi amor';
   const questionIndex = parseInt(searchParams.q || '0', 10);
 
-  const { questions: allQuestions } = await generateQuizQuestions({ partnerName });
+  const { questions: allQuestions } = await generateQuizQuestions({});
 
   const sortedQuestions = SENSES_ORDER.map(sense => {
     const question = allQuestions.find(q => q.sense === sense);
@@ -36,7 +35,6 @@ export default async function QuizPage({
     <main className="flex flex-col items-center justify-center min-h-screen p-4 sm:p-6 md:p-8">
       <Suspense fallback={<Loading />}>
         <QuizPageClient
-          partnerName={partnerName}
           questionIndex={questionIndex}
           question={currentQuestion}
         />

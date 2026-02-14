@@ -7,7 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
-export default function SightReward({ partnerName }: { partnerName: string }) {
+export default function SightReward() {
   const [videoUri, setVideoUri] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
@@ -38,7 +38,7 @@ export default function SightReward({ partnerName }: { partnerName: string }) {
     <div className="text-center">
       <h3 className="text-2xl font-headline text-foreground mb-4">Un collage de lo que amo de ti</h3>
       <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-        He creado esta animación especial solo para ti, {partnerName}. Representa algunas de las cosas que me encantan y que me recuerdan a ti. ¡Espero que te guste!
+        He creado esta animación especial solo para ti. Representa algunas de las cosas que me encantan y que me recuerdan a ti. ¡Espero que te guste!
       </p>
 
       <div className="aspect-video w-full bg-muted rounded-lg overflow-hidden flex items-center justify-center border border-border">

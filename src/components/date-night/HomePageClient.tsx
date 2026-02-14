@@ -1,35 +1,17 @@
 'use client';
 
-import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
 import { motion } from 'framer-motion';
 
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Heart } from 'lucide-react';
 
-const FormSchema = z.object({
-  partnerName: z.string().min(2, {
-    message: 'El nombre debe tener al menos 2 caracteres.',
-  }),
-});
-
 export default function HomePageClient({ introduction }: { introduction: string }) {
   const router = useRouter();
-  const form = useForm<z.infer<typeof FormSchema>>({
-    resolver: zodResolver(FormSchema),
-    defaultValues: {
-      partnerName: '',
-    },
-  });
 
-  function onSubmit(data: z.infer<typeof FormSchema>) {
-    router.push(`/quiz?partnerName=${data.partnerName}&q=0`);
+  function onStart() {
+    router.push(`/quiz?q=0`);
   }
 
   return (
@@ -58,35 +40,15 @@ export default function HomePageClient({ introduction }: { introduction: string 
             {introduction}
           </CardDescription>
         </CardHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <CardContent className="p-8 space-y-6">
-              <FormField
-                control={form.control}
-                name="partnerName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-lg">Para empezar, dime su nombre</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Nombre de tu amor"
-                        {...field}
-                        className="text-center text-lg h-12"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </CardContent>
-            <CardFooter className="p-8 pt-0">
-              <Button type="submit" className="w-full text-lg h-14" size="lg">
-                <Heart className="mr-2 h-5 w-5" />
-                Comenzar Aventura
-              </Button>
-            </CardFooter>
-          </form>
-        </Form>
+        <CardContent className="p-8 pb-0">
+            <p className="text-center text-lg">¿Estás lista para comenzar?</p>
+        </CardContent>
+        <CardFooter className="p-8">
+            <Button onClick={onStart} className="w-full text-lg h-14" size="lg">
+            <Heart className="mr-2 h-5 w-5" />
+            Comenzar Aventura
+            </Button>
+        </CardFooter>
       </Card>
     </motion.div>
   );

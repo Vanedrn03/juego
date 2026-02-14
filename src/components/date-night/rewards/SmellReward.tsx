@@ -5,7 +5,7 @@ import placeholderData from '@/lib/placeholder-images.json';
 import { Gift, Sparkles } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
-export default function SmellReward({ partnerName }: { partnerName: string }) {
+export default function SmellReward() {
   const candlePlaceholder = placeholderData.placeholderImages.find(p => p.id === 'mango-candle');
   const perfumePlaceholder = placeholderData.placeholderImages.find(p => p.id === 'perfume-bottle');
 
@@ -48,7 +48,7 @@ export default function SmellReward({ partnerName }: { partnerName: string }) {
             <Gift className="w-12 h-12 text-primary mb-4" />
             <h4 className="font-headline text-2xl text-secondary-foreground mb-2">Un perfume para ti</h4>
             <p className="text-muted-foreground flex-grow">
-              Un vale para que elijas el perfume que más te guste, el mes que tú decidas. ¡Para que siempre huelas increíble, {partnerName}!
+              Un vale para que elijas el perfume que más te guste, el mes que tú decidas. ¡Para que siempre huelas increíble!
             </p>
           </CardContent>
           {perfumePlaceholder && (

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import placeholderData from '@/lib/placeholder-images.json';
 import { Film, Ticket } from 'lucide-react';
 
-export default function TouchReward({ partnerName }: { partnerName: string }) {
+export default function TouchReward() {
   const placeholder = placeholderData.placeholderImages.find(p => p.id === 'cozy-movie-night');
 
   return (
@@ -31,7 +31,7 @@ export default function TouchReward({ partnerName }: { partnerName: string }) {
                 Incluye: selección de películas a tu gusto, mantas calientitas y abrazos ilimitados.
             </p>
             <p className="font-bold text-primary text-xl">
-                Canjeable cualquier día que quieras, {partnerName}.
+                Canjeable cualquier día que quieras.
             </p>
         </div>
         

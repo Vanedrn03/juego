@@ -17,9 +17,7 @@ const QuizQuestionSchema = z.object({
   difficulty: z.enum(['Easy', 'Medium', 'Hard']).describe('The difficulty level of the tech concept in the question.'),
 });
 
-const GenerateQuizQuestionsInputSchema = z.object({
-  partnerName: z.string().describe('The name of the partner for whom the quiz is being generated, used for personalization.'),
-});
+const GenerateQuizQuestionsInputSchema = z.object({}).describe('Input for generating quiz questions. Currently takes no parameters.');
 export type GenerateQuizQuestionsInput = z.infer<typeof GenerateQuizQuestionsInputSchema>;
 
 const GenerateQuizQuestionsOutputSchema = z.object({
@@ -35,11 +33,9 @@ const generateQuizQuestionsPrompt = ai.definePrompt({
   name: 'generateQuizQuestionsPrompt',
   input: { schema: GenerateQuizQuestionsInputSchema },
   output: { schema: GenerateQuizQuestionsOutputSchema },
-  model: 'googleai/gemini-2.5-flash',
   prompt: `You are an AI assistant specialized in creating engaging quiz questions for couples.
 The quiz is for a "Date Night Surprise" game, blending romantic themes with accessible tech concepts.
 Your goal is to generate 5 unique questions, each associated with one of the five senses (Smell, Taste, Hearing, Touch, Sight).
-The questions should be personalized for a partner named "{{{partnerName}}}".
 The tech concepts should be suitable for computer engineers, but not overly difficult or obscure.
 
 Here are the senses and the specific themes you need to incorporate:
@@ -53,32 +49,32 @@ For each question, provide the 'questionText', the associated 'sense', and a 'di
 Ensure the output is a JSON object containing an array of question objects, strictly following the defined schema.
 
 Example:
-Input: { "partnerName": "Alice" }
+Input: {}
 Output:
 {
   "questions": [
     {
-      "questionText": "If our love was a network packet, what protocol would it use to ensure every 'I love you' arrived reliably and in order for Alice?",
+      "questionText": "If our love was a network packet, what protocol would it use to ensure every 'I love you' arrived reliably and in order?",
       "sense": "Hearing",
       "difficulty": "Easy"
     },
     {
-      "questionText": "Imagine we're debugging a sweet memory. What's the 'API endpoint' for the taste of our first shared dessert, and how would you call it to relive that moment with Alice?",
+      "questionText": "Imagine we're debugging a sweet memory. What's the 'API endpoint' for the taste of our first shared dessert, and how would you call it to relive that moment?",
       "sense": "Taste",
       "difficulty": "Medium"
     },
     {
-      "questionText": "If our shared memories were stored in a romantic cloud database, what encryption standard would best protect the 'scent' of our favorite perfume for Alice, ensuring only we could access it?",
+      "questionText": "If our shared memories were stored in a romantic cloud database, what encryption standard would best protect the 'scent' of our favorite perfume, ensuring only we could access it?",
       "sense": "Smell",
       "difficulty": "Medium"
     },
     {
-      "questionText": "Consider our touch as a haptic feedback system. What algorithm would precisely deliver the 'warmth' and 'comfort' of your hand in mine to Alice, even from a distance?",
+      "questionText": "Consider our touch as a haptic feedback system. What algorithm would precisely deliver the 'warmth' and 'comfort' of your hand in mine, even from a distance?",
       "sense": "Touch",
       "difficulty": "Hard"
     },
     {
-      "questionText": "If our future together was a high-resolution render, what rendering engine would we use to visualize the 'sight' of our dream home with Alice, down to every romantic detail?",
+      "questionText": "If our future together was a high-resolution render, what rendering engine would we use to visualize the 'sight' of our dream home, down to every romantic detail?",
       "sense": "Sight",
       "difficulty": "Hard"
     }

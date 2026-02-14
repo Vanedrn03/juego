@@ -1,7 +1,7 @@
 'use client';
 import { motion } from 'framer-motion';
 
-export default function HearingReward({ partnerName }: { partnerName: string }) {
+export default function HearingReward() {
   const spotifyTrackId = '6b37xrsNCWYIUphFBazqD6';
 
   return (
@@ -13,7 +13,7 @@ export default function HearingReward({ partnerName }: { partnerName: string }) 
     >
       <h3 className="text-2xl font-headline text-foreground mb-4">Una canción para tus oídos</h3>
       <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-        Esta canción siempre me hace pensar en ti, {partnerName}. Dale play y déjate llevar por la música.
+        Esta canción siempre me hace pensar en ti. Dale play y déjate llevar por la música.
       </p>
       
       <div className="w-full max-w-lg mx-auto">

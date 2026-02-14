@@ -12,10 +12,9 @@ export default function RewardPage({
   searchParams,
 }: {
   params: { sense: string };
-  searchParams: { partnerName?: string; q?: string };
+  searchParams: { q?: string };
 }) {
   const sense = params.sense;
-  const partnerName = searchParams.partnerName || 'mi amor';
   const questionIndex = parseInt(searchParams.q || '0', 10);
 
   const capitalizedSense = sense.charAt(0).toUpperCase() + sense.slice(1);
@@ -28,7 +27,6 @@ export default function RewardPage({
       <Suspense fallback={<Loading />}>
         <RewardPageClient
           sense={capitalizedSense as (typeof SENSES_ORDER)[number]}
-          partnerName={partnerName}
           questionIndex={questionIndex}
         />
       </Suspense>
