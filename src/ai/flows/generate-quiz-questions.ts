@@ -30,32 +30,16 @@ export async function generateQuizQuestions(input: GenerateQuizQuestionsInput): 
   return generateQuizQuestionsFlow(input);
 }
 
-const generateQuizQuestionsPrompt = ai.definePrompt({
-  name: 'generateQuizQuestionsPrompt',
-  model: googleAI.model('gemini-1.5-flash-latest'),
-  input: { schema: GenerateQuizQuestionsInputSchema },
-  output: { schema: GenerateQuizQuestionsOutputSchema },
-  config: {
-    safetySettings: [
-      {
-        category: 'HARM_CATEGORY_HATE_SPEECH',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_HARASSMENT',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-        threshold: 'BLOCK_NONE',
-      },
-    ],
+const generateQuizQuestionsFlow = ai.defineFlow(
+  {
+    name: 'generateQuizQuestionsFlow',
+    inputSchema: GenerateQuizQuestionsInputSchema,
+    outputSchema: GenerateQuizQuestionsOutputSchema,
   },
-  prompt: `You are an AI assistant specialized in creating engaging quiz questions.
+  async (input) => {
+    const { output } = await ai.generate({
+      model: googleAI.model('gemini-1.5-flash-latest'),
+      prompt: `You are an AI assistant specialized in creating engaging quiz questions.
 The quiz is a romantic gift from a girl to her boyfriend for a "Date Night Surprise" game. The questions should blend romantic themes with accessible tech concepts, suitable for a computer engineer.
 Your goal is to generate 5 unique questions in Spanish, each associated with one of the five senses (Smell, Taste, Hearing, Touch, Sight).
 The tech concepts should be suitable for computer engineers, but not overly difficult or obscure.
@@ -103,16 +87,31 @@ Output:
   ]
 }
 `,
-});
+      output: {
+        schema: GenerateQuizQuestionsOutputSchema,
+      },
+      config: {
+        safetySettings: [
+          {
+            category: 'HARM_CATEGORY_HATE_SPEECH',
+            threshold: 'BLOCK_NONE',
+          },
+          {
+            category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+            threshold: 'BLOCK_NONE',
+          },
+          {
+            category: 'HARM_CATEGORY_HARASSMENT',
+            threshold: 'BLOCK_NONE',
+          },
+          {
+            category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+            threshold: 'BLOCK_NONE',
+          },
+        ],
+      },
+    });
 
-const generateQuizQuestionsFlow = ai.defineFlow(
-  {
-    name: 'generateQuizQuestionsFlow',
-    inputSchema: GenerateQuizQuestionsInputSchema,
-    outputSchema: GenerateQuizQuestionsOutputSchema,
-  },
-  async (input) => {
-    const { output } = await generateQuizQuestionsPrompt(input);
     if (!output) {
       throw new Error('Failed to generate quiz questions.');
     }
