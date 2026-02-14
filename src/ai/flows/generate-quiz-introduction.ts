@@ -41,7 +41,7 @@ const generateQuizIntroductionFlow = ai.defineFlow(
     outputSchema: GenerateQuizIntroductionOutputSchema,
   },
   async (input) => {
-    const {output} = await prompt(input);
-    return output!;
+    const response = await prompt(input);
+    return response.text;
   }
 );
