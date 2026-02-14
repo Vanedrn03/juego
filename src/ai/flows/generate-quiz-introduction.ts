@@ -9,6 +9,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { googleAI } from '@genkit-ai/google-genai';
 
 const GenerateQuizIntroductionInputSchema = z.object({});
 export type GenerateQuizIntroductionInput = z.infer<typeof GenerateQuizIntroductionInputSchema>;
@@ -22,8 +23,29 @@ export async function generateQuizIntroduction(input: GenerateQuizIntroductionIn
 
 const prompt = ai.definePrompt({
   name: 'generateQuizIntroductionPrompt',
+  model: googleAI.model('gemini-1.5-flash-latest'),
   input: {schema: GenerateQuizIntroductionInputSchema},
   output: {schema: GenerateQuizIntroductionOutputSchema},
+  config: {
+    safetySettings: [
+      {
+        category: 'HARM_CATEGORY_HATE_SPEECH',
+        threshold: 'BLOCK_NONE',
+      },
+      {
+        category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+        threshold: 'BLOCK_NONE',
+      },
+      {
+        category: 'HARM_CATEGORY_HARASSMENT',
+        threshold: 'BLOCK_NONE',
+      },
+      {
+        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+        threshold: 'BLOCK_NONE',
+      },
+    ],
+  },
   prompt: `You are an AI assistant tasked with crafting a captivating and personalized introduction message for a quiz. This quiz is a romantic gift from a girl to her boyfriend, who is an IT engineer. The message should be addressed to him.
 
 The introduction should:
