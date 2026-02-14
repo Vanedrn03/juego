@@ -29,12 +29,6 @@
       "description": "A beautifully set table for a romantic dinner for two.",
       "imageUrl": "https://images.unsplash.com/photo-1615500025837-cf3a8716c83d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyb21hbnRpYyUyMGRpbm5lcnxlbnwwfHx8fDE3NzA5OTY1OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "romantic dinner"
-    },
-    {
-      "id": "sight-collage",
-      "description": "A beautiful collage representing love and memories.",
-      "imageUrl": "https://images.unsplash.com/photo-1534143425086-dee57202d34f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsb3ZlJTIwY29sbGFnZXxlbnwwfHx8fDE3NzEwODc3Njh8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "love collage"
     }
   ]
 }

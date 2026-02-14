@@ -10,7 +10,6 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 import { googleAI } from '@genkit-ai/google-genai';
-import { Readable } from 'stream'; // Imported for completeness, though not directly used in the final base64 conversion.
 
 // Define Input Schema
 const GenerateAnimatedSightCollageInputSchema = z
@@ -54,15 +53,11 @@ const generateAnimatedSightCollageFlow = ai.defineFlow(
   },
   async (input) => {
     // Initiate video generation using the Veo 3 model.
-    // The prompt describes the desired animated 3D collage with specific items and aesthetic.
     let { operation } = await ai.generate({
       model: googleAI.model('veo-3.0-generate-preview'),
-      prompt:
-        'An animated 3D collage featuring a cute teddy bear, delicious sushi, a friendly Minecraft monkey character, and the iconic Discord logo. The items are dynamically interacting and playfully arranged within a whimsical, romantic scene with soft lavender and dusky rose accents. The collage should have subtle animations to enhance engagement.',
+      prompt: 'An animated 3D collage featuring delicious sushi, an animated Batman character, a green animated dinosaur, and items from Minecraft. The items are dynamically interacting and playfully arranged. The collage has a whimsical and romantic feel with soft lavender and dusky rose accents and subtle animations.',
       config: {
         aspectRatio: '16:9',
-        // Veo 3 defaults duration to 8 seconds and handles prompt enhancement internally.
-        // 'personGeneration: 'allow_all'' could be used if people were explicitly part of the prompt.
       },
     });
 
@@ -86,9 +81,6 @@ const generateAnimatedSightCollageFlow = ai.defineFlow(
     if (!videoPart?.media?.url) {
       throw new Error('Failed to find the generated video media in the operation output.');
     }
-
-    // Dynamically import 'node-fetch' as it's a server-side dependency.
-    const fetch = (await import('node-fetch')).default;
 
     // Construct the video download URL, appending the API key as per Genkit documentation for direct media fetches.
     const videoDownloadUrl = `${videoPart.media.url}&key=${process.env.GEMINI_API_KEY}`;
