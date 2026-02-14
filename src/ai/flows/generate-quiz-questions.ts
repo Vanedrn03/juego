@@ -34,7 +34,7 @@ export async function generateQuizQuestions(input: GenerateQuizQuestionsInput): 
 const generateQuizQuestionsPrompt = ai.definePrompt({
   name: 'generateQuizQuestionsPrompt',
   input: { schema: GenerateQuizQuestionsInputSchema },
-  output: { schema: GenerateQuizQuestionsOutputSchema },
+  output: { format: 'json', schema: GenerateQuizQuestionsOutputSchema },
   model: 'googleai/gemini-2.5-flash',
   prompt: `You are an AI assistant specialized in creating engaging quiz questions for couples.
 The quiz is for a "Date Night Surprise" game, blending romantic themes with accessible tech concepts.
