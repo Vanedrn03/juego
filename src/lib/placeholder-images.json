@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "mango-candle",
+      "description": "A lit mango-scented candle in a glass jar.",
+      "imageUrl": "https://images.unsplash.com/photo-1639771884984-88fa62ac7e19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYW5nbyUyMGNhbmRsZXxlbnwwfHx8fDE3NzEwODQyMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mango candle"
+    },
+    {
+      "id": "perfume-bottle",
+      "description": "An elegant bottle of perfume on a decorative surface.",
+      "imageUrl": "https://images.unsplash.com/photo-1615160460524-432433ba1b8f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJmdW1lJTIwYm90dGxlfGVufDB8fHx8MTc3MDk5NzMxOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "perfume bottle"
+    },
+    {
+      "id": "cozy-movie-night",
+      "description": "A cozy living room setup for a movie night with blankets and popcorn.",
+      "imageUrl": "https://images.unsplash.com/photo-1657803778026-4809284665fe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjb3p5JTIwbGl2aW5ncm9vbXxlbnwwfHx8fDE3NzEwODQyMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cozy livingroom"
+    },
+    {
+      "id": "spotify-logo",
+      "description": "The Spotify logo on a smartphone screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1688528336641-c24adf5593d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzcG90aWZ5JTIwbG9nb3xlbnwwfHx8fDE3NzEwODQyMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "spotify logo"
+    },
+    {
+      "id": "romantic-dinner",
+      "description": "A beautifully set table for a romantic dinner for two.",
+      "imageUrl": "https://images.unsplash.com/photo-1615500025837-cf3a8716c83d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyb21hbnRpYyUyMGRpbm5lcnxlbnwwfHx8fDE3NzA5OTY1OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "romantic dinner"
+    }
+  ]
 }

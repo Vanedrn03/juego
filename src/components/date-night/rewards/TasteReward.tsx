@@ -1,0 +1,71 @@
+'use client';
+import { motion } from 'framer-motion';
+import Image from 'next/image';
+import placeholderData from '@/lib/placeholder-images.json';
+import { Heart, PartyPopper, Share2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+export default function TasteReward({ partnerName }: { partnerName: string }) {
+  const placeholder = placeholderData.placeholderImages.find(p => p.id === 'romantic-dinner');
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: '¡Tenemos una cita!',
+        text: `¡${partnerName} completó el quiz y ganó una cena romántica!`,
+        url: window.location.href,
+      }).catch(console.error);
+    }
+  };
+
+  return (
+    <motion.div
+      className="text-center"
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ type: "spring", stiffness: 100, delay: 0.2 }}
+    >
+      <div className="mb-8">
+        <PartyPopper className="w-20 h-20 text-primary mx-auto animate-bounce" />
+        <h2 className="text-4xl md:text-5xl font-headline font-bold text-secondary-foreground mt-4">¡Felicidades, mi amor!</h2>
+        <p className="text-xl text-muted-foreground mt-2">
+          Has llegado al final de esta aventura. ¡Aquí está la recompensa más grande de todas!
+        </p>
+      </div>
+      
+      <div className="max-w-3xl mx-auto bg-card rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+        <Heart className="absolute -top-8 -left-8 w-32 h-32 text-primary/10 transform -rotate-12" />
+        <Heart className="absolute -bottom-12 -right-10 w-40 h-40 text-primary/10 transform rotate-12" />
+
+        <div className="relative z-10">
+            {placeholder && (
+                <div className="mb-6 rounded-lg overflow-hidden aspect-video relative shadow-lg">
+                    <Image
+                        src={placeholder.imageUrl}
+                        alt={placeholder.description}
+                        fill
+                        style={{ objectFit: 'cover' }}
+                        data-ai-hint={placeholder.imageHint}
+                        priority
+                    />
+                </div>
+            )}
+            
+            <h3 className="font-headline text-4xl text-primary">Una Cena Inolvidable</h3>
+            <p className="text-lg text-foreground my-4">
+                Estoy invitándote a cenar al lugar que tú elijas, el día que tú quieras.
+                Es mi manera de decirte cuánto te amo y lo mucho que disfruto nuestro tiempo juntos, {partnerName}.
+            </p>
+            <p className="text-base font-bold text-muted-foreground">
+                Prepárate para una noche llena de sabor, risas y mucho amor.
+            </p>
+
+            <Button onClick={handleShare} className="mt-8" variant="secondary">
+                <Share2 className="mr-2 h-4 w-4" />
+                Compartir Sorpresa
+            </Button>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
