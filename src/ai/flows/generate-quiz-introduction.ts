@@ -29,7 +29,7 @@ const generateQuizIntroductionFlow = ai.defineFlow(
   },
   async (input) => {
     const response = await ai.generate({
-      model: 'googleai/gemini-1.5-flash',
+      model: googleAI.model('gemini-pro'),
       prompt: `You are an AI assistant tasked with crafting a captivating and personalized introduction message for a quiz. This quiz is a romantic gift from a girl to her boyfriend, who is an IT engineer. The message should be addressed to him.
 
 The introduction should:

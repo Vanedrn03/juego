@@ -38,7 +38,7 @@ const generateQuizQuestionsFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await ai.generate({
-      model: 'googleai/gemini-1.5-flash',
+      model: googleAI.model('gemini-pro'),
       prompt: `You are an AI assistant specialized in creating engaging quiz questions.
 The quiz is a romantic gift from a girl to her boyfriend for a "Date Night Surprise" game. The questions should blend romantic themes with accessible tech concepts, suitable for a computer engineer.
 Your goal is to generate 5 unique questions in Spanish, each associated with one of the five senses (Smell, Taste, Hearing, Touch, Sight).
