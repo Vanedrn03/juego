@@ -39,9 +39,6 @@ The introduction should:
 - Be written in Spanish, using a loving and slightly playful tone.
 
 Your goal is to build excitement and anticipation for what's to come, encouraging a delightful and engaging experience. Make sure to use masculine-gendered words when addressing the boyfriend (e.g., "listo", "preparado").`,
-      output: {
-        schema: GenerateQuizIntroductionOutputSchema,
-      },
       config: {
         safetySettings: [
           {

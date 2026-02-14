@@ -37,7 +37,7 @@ const generateQuizQuestionsFlow = ai.defineFlow(
     outputSchema: GenerateQuizQuestionsOutputSchema,
   },
   async (input) => {
-    const { output } = await ai.generate({
+    const response = await ai.generate({
       model: googleAI.model('gemini-pro'),
       prompt: `You are an AI assistant specialized in creating engaging quiz questions.
 The quiz is a romantic gift from a girl to her boyfriend for a "Date Night Surprise" game. The questions should blend romantic themes with accessible tech concepts, suitable for a computer engineer.
@@ -87,9 +87,6 @@ Output:
   ]
 }
 `,
-      output: {
-        schema: GenerateQuizQuestionsOutputSchema,
-      },
       config: {
         safetySettings: [
           {
@@ -112,9 +109,22 @@ Output:
       },
     });
 
-    if (!output) {
-      throw new Error('Failed to generate quiz questions.');
+    const textResponse = response.text;
+    if (!textResponse) {
+        throw new Error('Failed to generate quiz questions, AI returned empty response.');
     }
-    return output;
+
+    // Clean potential markdown code fences
+    const jsonText = textResponse.replace(/^```json\s*/, '').replace(/```$/, '').trim();
+
+    try {
+        const output = JSON.parse(jsonText);
+        // Validate the parsed object against the Zod schema to ensure it has the correct shape.
+        GenerateQuizQuestionsOutputSchema.parse(output);
+        return output;
+    } catch (e) {
+        console.error("Failed to parse or validate quiz questions JSON:", jsonText, e);
+        throw new Error("AI returned data in an invalid format.");
+    }
   }
 );
