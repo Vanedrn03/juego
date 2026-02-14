@@ -1,8 +1,7 @@
 import { Suspense } from 'react';
-import { generateQuizQuestions } from '@/ai/flows/generate-quiz-questions';
 import QuizPageClient from '@/components/date-night/QuizPageClient';
 import Loading from '@/app/loading';
-import { SENSES_ORDER } from '@/lib/quiz-data';
+import { SENSES_ORDER, QUIZ_QUESTIONS } from '@/lib/quiz-data';
 
 export default async function QuizPage({
   searchParams,
@@ -11,7 +10,7 @@ export default async function QuizPage({
 }) {
   const questionIndex = parseInt(searchParams.q || '0', 10);
 
-  const { questions: allQuestions } = await generateQuizQuestions({});
+  const allQuestions = QUIZ_QUESTIONS;
 
   const sortedQuestions = SENSES_ORDER.map(sense => {
     const question = allQuestions.find(q => q.sense === sense);
