@@ -41,7 +41,7 @@ export default function HomePageClient({ introduction }: { introduction: string 
           </CardDescription>
         </CardHeader>
         <CardContent className="p-8 pb-0">
-            <p className="text-center text-lg">¿Estás lista para comenzar?</p>
+            <p className="text-center text-lg">¿Estás listo para comenzar?</p>
         </CardContent>
         <CardFooter className="p-8">
             <Button onClick={onStart} className="w-full text-lg h-14" size="lg">

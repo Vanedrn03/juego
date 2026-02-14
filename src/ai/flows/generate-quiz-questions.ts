@@ -33,9 +33,9 @@ const generateQuizQuestionsPrompt = ai.definePrompt({
   name: 'generateQuizQuestionsPrompt',
   input: { schema: GenerateQuizQuestionsInputSchema },
   output: { schema: GenerateQuizQuestionsOutputSchema },
-  prompt: `You are an AI assistant specialized in creating engaging quiz questions for couples.
-The quiz is for a "Date Night Surprise" game, blending romantic themes with accessible tech concepts.
-Your goal is to generate 5 unique questions, each associated with one of the five senses (Smell, Taste, Hearing, Touch, Sight).
+  prompt: `You are an AI assistant specialized in creating engaging quiz questions.
+The quiz is a romantic gift from a girl to her boyfriend for a "Date Night Surprise" game. The questions should blend romantic themes with accessible tech concepts, suitable for a computer engineer.
+Your goal is to generate 5 unique questions in Spanish, each associated with one of the five senses (Smell, Taste, Hearing, Touch, Sight).
 The tech concepts should be suitable for computer engineers, but not overly difficult or obscure.
 
 Here are the senses and the specific themes you need to incorporate:
@@ -54,53 +54,33 @@ Output:
 {
   "questions": [
     {
-      "questionText": "If our love was a network packet, what protocol would it use to ensure every 'I love you' arrived reliably and in order?",
+      "questionText": "Si nuestro amor fuera un paquete de red, ¿qué protocolo usaría para garantizar que cada 'Te amo' llegue de manera confiable y en orden?",
       "sense": "Hearing",
       "difficulty": "Easy"
     },
     {
-      "questionText": "Imagine we're debugging a sweet memory. What's the 'API endpoint' for the taste of our first shared dessert, and how would you call it to relive that moment?",
+      "questionText": "Imagina que estamos depurando un recuerdo dulce. ¿Cuál es el 'endpoint del API' para el sabor de nuestro primer postre compartido y cómo lo llamarías para revivir ese momento?",
       "sense": "Taste",
       "difficulty": "Medium"
     },
     {
-      "questionText": "If our shared memories were stored in a romantic cloud database, what encryption standard would best protect the 'scent' of our favorite perfume, ensuring only we could access it?",
+      "questionText": "Si nuestros recuerdos compartidos se almacenaran en una base de datos romántica en la nube, ¿qué estándar de encriptación protegería mejor el 'aroma' de nuestro perfume favorito, asegurando que solo nosotros pudiéramos acceder a él?",
       "sense": "Smell",
       "difficulty": "Medium"
     },
     {
-      "questionText": "Consider our touch as a haptic feedback system. What algorithm would precisely deliver the 'warmth' and 'comfort' of your hand in mine, even from a distance?",
+      "questionText": "Considera nuestro tacto como un sistema de retroalimentación háptica. ¿Qué algoritmo entregaría con precisión la 'calidez' y el 'confort' de tu mano en la mía, incluso a distancia?",
       "sense": "Touch",
       "difficulty": "Hard"
     },
     {
-      "questionText": "If our future together was a high-resolution render, what rendering engine would we use to visualize the 'sight' of our dream home, down to every romantic detail?",
+      "questionText": "Si nuestro futuro juntos fuera un render de alta resolución, ¿qué motor de renderizado usaríamos para visualizar la 'vista' de la casa de nuestros sueños, hasta el más mínimo detalle romántico?",
       "sense": "Sight",
       "difficulty": "Hard"
     }
   ]
 }
 `,
-  config: {
-    safetySettings: [
-      {
-        category: 'HARM_CATEGORY_HATE_SPEECH',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_HARASSMENT',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-        threshold: 'BLOCK_NONE',
-      },
-    ],
-  },
 });
 
 const generateQuizQuestionsFlow = ai.defineFlow(

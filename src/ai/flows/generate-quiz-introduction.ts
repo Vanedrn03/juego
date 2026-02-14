@@ -24,35 +24,15 @@ const prompt = ai.definePrompt({
   name: 'generateQuizIntroductionPrompt',
   input: {schema: GenerateQuizIntroductionInputSchema},
   output: {schema: GenerateQuizIntroductionOutputSchema},
-  model: 'googleai/gemini-2.5-flash',
-  prompt: `You are an AI assistant tasked with crafting a captivating and personalized introduction message for a quiz designed for a loving couple, both of whom are IT engineers.
+  prompt: `You are an AI assistant tasked with crafting a captivating and personalized introduction message for a quiz. This quiz is a romantic gift from a girl to her boyfriend, who is an IT engineer. The message should be addressed to him.
 
 The introduction should:
 - Weave together romantic sentiments with subtle, engaging tech references.
 - Clearly hint that a truly special surprise awaits at the quiz's completion.
 - Emphasize the importance of thoughtful and careful answers, suggesting that each response contributes to the final outcome.
+- Be written in Spanish, using a loving and slightly playful tone.
 
-Your goal is to build excitement and anticipation for what's to come, encouraging a delightful and engaging experience.`,
-  config: {
-    safetySettings: [
-      {
-        category: 'HARM_CATEGORY_HATE_SPEECH',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_HARASSMENT',
-        threshold: 'BLOCK_NONE',
-      },
-      {
-        category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT',
-        threshold: 'BLOCK_NONE',
-      },
-    ],
-  },
+Your goal is to build excitement and anticipation for what's to come, encouraging a delightful and engaging experience. Make sure to use masculine-gendered words when addressing the boyfriend (e.g., "listo", "preparado").`,
 });
 
 const generateQuizIntroductionFlow = ai.defineFlow(

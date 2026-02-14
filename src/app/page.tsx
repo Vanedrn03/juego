@@ -4,7 +4,7 @@ import { Heart } from 'lucide-react';
 
 export default async function Home() {
   let introduction =
-    'Hola mi amor, ¿lista para una pequeña aventura? He preparado un quiz solo para nosotros. Cada pregunta es un paso en nuestro camino y recuerda... responde con el corazón, porque al final te espera una sorpresa muy especial. ¡Comencemos!';
+    'Hola mi amor, ¿listo para una pequeña aventura? He preparado un quiz solo para nosotros. Cada pregunta es un paso en nuestro camino y recuerda... responde con el corazón, porque al final te espera una sorpresa muy especial. ¡Comencemos!';
   try {
     introduction = await generateQuizIntroduction({});
   } catch (error) {
