@@ -93,7 +93,8 @@ const generateQuizQuestionsFlow = ai.defineFlow(
     outputSchema: GenerateQuizQuestionsOutputSchema,
   },
   async (input) => {
-    const { output } = await generateQuizQuestionsPrompt(input);
+    const response = await generateQuizQuestionsPrompt(input);
+    const output = response.output;
     if (!output) {
       throw new Error('Failed to generate quiz questions.');
     }
