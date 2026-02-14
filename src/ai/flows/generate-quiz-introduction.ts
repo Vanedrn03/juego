@@ -24,6 +24,7 @@ const prompt = ai.definePrompt({
   name: 'generateQuizIntroductionPrompt',
   input: {schema: GenerateQuizIntroductionInputSchema},
   output: {schema: GenerateQuizIntroductionOutputSchema},
+  model: 'googleai/gemini-2.5-flash',
   prompt: `You are an AI assistant tasked with crafting a captivating and personalized introduction message for a quiz designed for a loving couple, both of whom are IT engineers.
 
 The introduction should:

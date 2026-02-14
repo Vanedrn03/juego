@@ -35,6 +35,7 @@ const generateQuizQuestionsPrompt = ai.definePrompt({
   name: 'generateQuizQuestionsPrompt',
   input: { schema: GenerateQuizQuestionsInputSchema },
   output: { schema: GenerateQuizQuestionsOutputSchema },
+  model: 'googleai/gemini-2.5-flash',
   prompt: `You are an AI assistant specialized in creating engaging quiz questions for couples.
 The quiz is for a "Date Night Surprise" game, blending romantic themes with accessible tech concepts.
 Your goal is to generate 5 unique questions, each associated with one of the five senses (Smell, Taste, Hearing, Touch, Sight).
@@ -93,8 +94,7 @@ const generateQuizQuestionsFlow = ai.defineFlow(
     outputSchema: GenerateQuizQuestionsOutputSchema,
   },
   async (input) => {
-    const response = await generateQuizQuestionsPrompt(input);
-    const output = response.output;
+    const { output } = await generateQuizQuestionsPrompt(input);
     if (!output) {
       throw new Error('Failed to generate quiz questions.');
     }
