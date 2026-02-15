@@ -29,6 +29,30 @@
       "description": "A beautifully set table for a romantic dinner for two.",
       "imageUrl": "https://images.unsplash.com/photo-1615500025837-cf3a8716c83d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyb21hbnRpYyUyMGRpbm5lcnxlbnwwfHx8fDE3NzA5OTY1OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "romantic dinner"
+    },
+    {
+      "id": "sushi-platter",
+      "description": "A delicious platter of assorted sushi.",
+      "imageUrl": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXNoaSUyMHBsYXR0ZXJ8ZW58MHx8fHwxNzcxMDk4MDAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sushi platter"
+    },
+    {
+      "id": "bat-superhero-toy",
+      "description": "A toy figure of a bat-themed superhero standing in a heroic pose.",
+      "imageUrl": "https://images.unsplash.com/photo-1593464810139-3a3399ed47a7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYXRtYW4lMjB0b3l8ZW58MHx8fHwxNzcxMDk4MDAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "superhero toy"
+    },
+    {
+      "id": "green-dinosaur-toy",
+      "description": "A green toy dinosaur, possibly a T-Rex, on a plain background.",
+      "imageUrl": "https://images.unsplash.com/photo-1566576912321-d58da5475632?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmVlbiUyMGRpbm9zYXVyJTIwdG95fGVufDB8fHx8fDE3NzEwOTgwMDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dinosaur toy"
+    },
+    {
+      "id": "minecraft-blocks",
+      "description": "A collection of blocks from the game Minecraft, showing different materials.",
+      "imageUrl": "https://images.unsplash.com/photo-1612028965893-6a4a6176b6b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtaW5lY3JhZnQlMjBibG9ja3N8ZW58MHx8fHwxNzcxMDk4MDAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "game blocks"
     }
   ]
 }
