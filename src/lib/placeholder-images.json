@@ -39,23 +39,20 @@
     {
       "id": "bat-superhero-toy",
       "description": "A toy figure of a bat-themed superhero standing in a heroic pose.",
-      "imageUrl": "https://images.unsplash.com/photo-1635805737890-7257b2ab3f53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxiYXQlMjBzdXBlcmhlcm8lMjB0b3l8ZW58MHx8fHwxNzcyNzQ5MDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "superhero toy",
-      "linkUrl": "https://www.amazon.com.mx/Justicia-dibujos-animados-mightyprint-generaci%C3%B3n/dp/B0731HVWN7"
+      "imageUrl": "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?fm=jpg&amp;q=60&amp;w=3000&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "superhero toy"
     },
     {
       "id": "green-dinosaur-toy",
       "description": "A green toy dinosaur, possibly a T-Rex, on a plain background.",
-      "imageUrl": "https://images.unsplash.com/photo-1614921179269-8d6de4906951?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxncmVlbiUyMGRpbm9zYXVyJTIwdG95fGVufDB8fHx8fDE3NzI3NDkwNjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "dinosaur toy",
-      "linkUrl": "https://es.pinterest.com/isabelgonzalezd/dinosaurios/"
+      "imageUrl": "https://images.unsplash.com/photo-1667753147067-87f4b81179c1?fm=jpg&amp;q=60&amp;w=3000&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "dinosaur toy"
     },
     {
       "id": "minecraft-blocks",
       "description": "A collection of blocks from the game Minecraft, showing different materials.",
-      "imageUrl": "https://images.unsplash.com/photo-1639946231998-3482d87a48a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtaW5lY3JhZnQlMjBibG9ja3N8ZW58MHx8fHwxNzcyNzQ5MDYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "game blocks",
-      "linkUrl": "https://www.minecraft.net/es-es/redeem"
+      "imageUrl": "https://images.unsplash.com/photo-1697479670670-d2a299df749c?fm=jpg&amp;q=60&amp;w=3000&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "imageHint": "game blocks"
     }
   ]
 }

@@ -26,12 +26,12 @@ export type QuizQuestion = z.infer<typeof QuizQuestionSchema>;
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
-    questionText: "Si nuestro amor fuera un componente de UI, ¿cuál sería y por qué? ¿Un botón que siempre quieres presionar, un 'modal' que captura toda tu atención, o un 'loader' que indica que lo mejor está por venir?",
+    questionText: "¿Cuál fué el primer juego que jugamos juntos?",
     sense: 'Sight',
     difficulty: 'Easy',
   },
   {
-    questionText: "Si nuestra relación fuera un podcast de tecnología, ¿sobre qué sería nuestro primer episodio y cómo se llamaría? Pista: piensa en nuestro 'stack' de amor.",
+    questionText: "¿Cuál es el hecho mas wtf que hemos tenido? PISTA: Paso a los 12 años",
     sense: 'Hearing',
     difficulty: 'Medium',
   },
@@ -41,7 +41,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'Easy',
   },
   {
-    questionText: "El 'aroma' de un nuevo proyecto de software es emocionante. ¿Qué 'fragancia' (tecnología o lenguaje) crees que deberíamos explorar juntos en nuestro próximo 'proyecto' de fin de semana?",
+    questionText: "El 'aroma' de un nuevo proyecto de software es emocionante. ¿Cuál es el olor que te recuerda a mí?",
     sense: 'Smell',
     difficulty: 'Medium',
   },
