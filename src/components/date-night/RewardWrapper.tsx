@@ -30,6 +30,9 @@ export default function RewardWrapper({
   };
 
   const handlePlayAgain = () => {
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('quizAnswers');
+    }
     router.push('/');
   };
 

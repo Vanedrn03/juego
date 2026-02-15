@@ -6,13 +6,13 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Progress } from '@/components/ui/progress';
-import type { GenerateQuizQuestionsOutput } from '@/ai/flows/generate-quiz-questions';
-import { SENSES_ORDER, SENSE_DETAILS } from '@/lib/quiz-data';
+import { SENSES_ORDER, SENSE_DETAILS, type QuizQuestion } from '@/lib/quiz-data';
 import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
 
 type QuizPageClientProps = {
   questionIndex: number;
-  question: GenerateQuizQuestionsOutput['questions'][0];
+  question: QuizQuestion;
 };
 
 export default function QuizPageClient({
@@ -20,12 +20,20 @@ export default function QuizPageClient({
   question,
 }: QuizPageClientProps) {
   const router = useRouter();
+  const [answer, setAnswer] = useState('');
   const totalQuestions = SENSES_ORDER.length;
   const progressValue = ((questionIndex + 1) / totalQuestions) * 100;
   const senseDetails = SENSE_DETAILS[question.sense];
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const storedAnswers = JSON.parse(
+      localStorage.getItem('quizAnswers') || '[]'
+    );
+    storedAnswers.push({ question: question.questionText, answer });
+    localStorage.setItem('quizAnswers', JSON.stringify(storedAnswers));
+
     router.push(`/reward/${question.sense.toLowerCase()}?q=${questionIndex}`);
   };
 
@@ -62,6 +70,8 @@ export default function QuizPageClient({
               placeholder="Escribe tu respuesta con amor..."
               className="min-h-[120px] text-lg"
               required
+              value={answer}
+              onChange={(e) => setAnswer(e.target.value)}
             />
           </CardContent>
           <CardFooter className="flex-col items-stretch p-8 pt-0 gap-6">
