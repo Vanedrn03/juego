@@ -35,7 +35,7 @@ export default function HomePageClient({ introduction }: { introduction: string 
           >
             <Heart className="w-16 h-16 text-primary mx-auto mb-4" fill="currentColor" />
           </motion.div>
-          <CardTitle className="font-headline text-4xl">Noche de Cita Sorpresa</CardTitle>
+          <CardTitle className="font-headline text-4xl">Juego de los Sentidos</CardTitle>
           <CardDescription className="text-muted-foreground text-lg mt-2">
             {introduction}
           </CardDescription>

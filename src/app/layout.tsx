@@ -4,8 +4,8 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Noche de Cita Sorpresa',
-  description: 'Un quiz romántico con una sorpresa especial al final.',
+  title: 'Juego de los Sentidos',
+  description: 'Un pequeño juego para poner a prueba tus sentidos.',
   icons: {
     icon: '/favicon.ico',
   },
