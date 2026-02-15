@@ -55,7 +55,7 @@ const generateAnimatedSightCollageFlow = ai.defineFlow(
     // Initiate video generation using the Veo 3 model.
     let { operation } = await ai.generate({
       model: googleAI.model('veo-3.0-generate-preview'),
-      prompt: 'An animated 3D collage featuring delicious sushi, an animated Batman character, a green animated dinosaur, and items from Minecraft. The items are dynamically interacting and playfully arranged. The collage has a whimsical and romantic feel with soft lavender and dusky rose accents and subtle animations.',
+      prompt: 'An animated 3D collage featuring delicious sushi, an animated bat-themed superhero character, a green animated dinosaur, and items from Minecraft. The items are dynamically interacting and playfully arranged. The collage has a whimsical and romantic feel with soft lavender and dusky rose accents and subtle animations.',
       config: {
         aspectRatio: '16:9',
       },
