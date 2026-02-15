@@ -1,33 +1,34 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { generateAnimatedSightCollage } from '@/ai/flows/generate-animated-sight-collage';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Loader2, Clapperboard } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Loader2, Clapperboard, RefreshCw } from 'lucide-react';
 
 export default function SightReward() {
   const [videoDataUri, setVideoDataUri] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    const generateVideo = async () => {
-      try {
-        setIsLoading(true);
-        setError(null);
-        const result = await generateAnimatedSightCollage({});
-        setVideoDataUri(result.videoDataUri);
-      } catch (e: any) {
-        console.error(e);
-        setError('No se pudo generar la sorpresa de video. Por favor, inténtalo de nuevo más tarde.');
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    generateVideo();
+  const generateVideo = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      setError(null);
+      const result = await generateAnimatedSightCollage({});
+      setVideoDataUri(result.videoDataUri);
+    } catch (e: any) {
+      console.error(e);
+      setError('No se pudo generar la sorpresa de video. Por favor, inténtalo de nuevo más tarde.');
+    } finally {
+      setIsLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    generateVideo();
+  }, [generateVideo]);
 
   return (
     <div className="text-center">
@@ -49,12 +50,18 @@ export default function SightReward() {
           </motion.div>
         )}
         {error && !isLoading && (
-            <Alert variant="destructive" className="w-auto">
-              <AlertTitle>¡Oops! Algo salió mal</AlertTitle>
-              <AlertDescription>
-                {error}
-              </AlertDescription>
-            </Alert>
+            <div className="flex flex-col items-center gap-4">
+                <Alert variant="destructive" className="w-auto">
+                  <AlertTitle>¡Oops! Algo salió mal</AlertTitle>
+                  <AlertDescription>
+                    {error}
+                  </AlertDescription>
+                </Alert>
+                <Button onClick={generateVideo}>
+                    <RefreshCw className="mr-2 h-4 w-4" />
+                    Reintentar
+                </Button>
+            </div>
         )}
         {videoDataUri && !isLoading && (
           <motion.div

@@ -29,6 +29,10 @@ export default function RewardWrapper({
     }
   };
 
+  const handlePlayAgain = () => {
+    router.push('/');
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
@@ -56,7 +60,14 @@ export default function RewardWrapper({
             {children}
         </CardContent>
 
-        {!isLastReward && (
+        {isLastReward ? (
+          <CardFooter className="p-8 pt-0">
+            <Button onClick={handlePlayAgain} className="w-full text-lg h-14" size="lg" variant="secondary">
+              <PartyPopper className="mr-2 h-5 w-5" />
+              Jugar de nuevo
+            </Button>
+          </CardFooter>
+        ) : (
           <CardFooter className="p-8 pt-0">
             <Button onClick={handleNext} className="w-full text-lg h-14" size="lg">
               Siguiente Pregunta
