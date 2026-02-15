@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import placeholderData from '@/lib/placeholder-images.json';
-import { Heart, PartyPopper, Share2, BookOpen } from 'lucide-react';
+import { Heart, PartyPopper, Share2, BookOpen, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
 import {
@@ -41,6 +41,26 @@ export default function TasteReward() {
         })
         .catch(console.error);
     }
+  };
+
+  const handleDownload = () => {
+    const title = 'Juego de los Sentidos - Vuestras Respuestas\n\n';
+    const fileContent = answers
+      .map(
+        (a, i) =>
+          `P: ${a.question}\nR: ${a.answer}\n`
+      )
+      .join('\n---\n\n');
+
+    const blob = new Blob([title, fileContent], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'juego-de-los-sentidos-respuestas.txt';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -100,10 +120,15 @@ export default function TasteReward() {
       {answers.length > 0 && (
         <Card className="max-w-3xl mx-auto mt-8 text-left">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 font-headline text-3xl">
-              <BookOpen className="w-8 h-8 text-primary" />
-              Nuestro Diario de Aventura
-            </CardTitle>
+            <div className="flex justify-between items-center">
+              <CardTitle className="flex items-center gap-2 font-headline text-3xl">
+                <BookOpen className="w-8 h-8 text-primary" />
+                Nuestro Diario de Aventura
+              </CardTitle>
+              <Button onClick={handleDownload} variant="outline" size="icon" aria-label="Descargar Respuestas">
+                <Download className="w-6 h-6 text-primary" />
+              </Button>
+            </div>
           </CardHeader>
           <CardContent>
             <Accordion type="single" collapsible className="w-full">
